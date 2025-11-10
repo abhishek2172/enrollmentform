@@ -71,9 +71,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     )";
 
     if ($conn->query($sql) === TRUE) {
-        echo "New record created successfully";
-        // Redirect back to form or to a thank you page
-        // header("Location: index.html?status=success");
+        // Redirect to success page using the new route
+        header("Location: successful-enroll/");
+        exit();
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;
     }
